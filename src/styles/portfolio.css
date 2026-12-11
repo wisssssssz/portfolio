@@ -1674,7 +1674,231 @@ button {
 }
 
 /* ==========================================================================
-   NEURAL CAPABILITY MATRIX
+   GITHUB TECH STACK & LANGUAGE TELEMETRY
+   ========================================================================== */
+
+.techstack-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.gh-telemetry-card {
+  padding: 1.45rem 1.5rem;
+  border-radius: 18px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-glow);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.gh-telemetry-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.gh-telemetry-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.69rem;
+  color: var(--ink-dim);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.25rem;
+}
+
+.gh-telemetry-head h3 {
+  font-size: 1.25rem;
+}
+
+.gh-lang-bar {
+  display: flex;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg-sub);
+  border: 1px solid var(--border-subtle);
+  gap: 2px;
+  padding: 2px;
+}
+
+.gh-lang-segment {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ink);
+  transition: width 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.gh-lang-segment.is-active {
+  transform: scaleY(1.25);
+  opacity: 1 !important;
+}
+
+.gh-lang-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.gh-lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.35rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-sub);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.71rem;
+  transition: all 0.18s ease;
+  cursor: default;
+}
+
+.gh-lang-pill.is-active,
+.gh-lang-pill:hover {
+  border-color: var(--border-glow);
+  transform: translateY(-1px);
+}
+
+.lang-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+.lang-name {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.lang-pct {
+  color: var(--ink-mid);
+}
+
+.lang-bytes {
+  color: var(--ink-dim);
+  font-size: 0.66rem;
+}
+
+.techstack-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.toolbar-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--ink-mid);
+  letter-spacing: 0.08em;
+}
+
+.techstack-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.tech-item-card {
+  padding: 1.15rem 1.2rem;
+  border-radius: 15px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.58rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tech-item-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-glow);
+  box-shadow: var(--shadow-glow);
+}
+
+.tech-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.tech-item-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.07em;
+  color: var(--ink-dim);
+}
+
+.tech-item-icon {
+  color: var(--ink-dim);
+}
+
+.tech-item-card h4 {
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+
+.tech-item-card p {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--ink-mid);
+  line-height: 1.5;
+}
+
+.tech-item-repos {
+  margin-top: auto;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(var(--ink-rgb), 0.08);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.domain-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.domain-strip-card {
+  padding: 1rem 1.05rem;
+  border-radius: 14px;
+  background: var(--bg-sub);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.domain-strip-card h4 {
+  font-size: 0.95rem;
+}
+
+.domain-strip-card p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-mid);
+  line-height: 1.48;
+}
+
+/* ==========================================================================
+   NEURAL CAPABILITY MATRIX (LEGACY/UTILITY)
    ========================================================================== */
 
 .stack-matrix-grid {
@@ -2825,6 +3049,16 @@ button {
   }
 }
 
+@media (max-width: 1040px) {
+  .techstack-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .domain-strip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 960px) {
   .hero-section,
   .profile-layout,
@@ -2848,7 +3082,9 @@ button {
   .form-row-two,
   .card-metrics-strip,
   .dossier-metrics-grid,
-  .profile-pillars-grid {
+  .profile-pillars-grid,
+  .techstack-grid,
+  .domain-strip-grid {
     grid-template-columns: 1fr;
   }
 

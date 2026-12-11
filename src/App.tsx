@@ -25,7 +25,7 @@ import { SpatialCanvas } from './components/SpatialCanvas';
 import { ProjectVisualizer } from './components/ProjectVisualizer';
 import { ProjectDossierModal } from './components/ProjectDossierModal';
 import { CommandPalette, CommandTerminal } from './components/CommandTerminal';
-import { NeuralStackMatrix } from './components/NeuralStackMatrix';
+import { TechStackSection } from './components/TechStackSection';
 import { ProfileSection } from './components/ProfileSection';
 import { ContactUplink } from './components/ContactUplink';
 import { ThemePortrait } from './components/ThemePortrait';
@@ -39,7 +39,7 @@ const SECTORS = [
   { id: 'top', label: '00 // COMMAND' },
   { id: 'profile', label: '01 // PROFILE' },
   { id: 'projects', label: '02 // SYSTEMS' },
-  { id: 'stack', label: '03 // MATRIX' },
+  { id: 'stack', label: '03 // STACK' },
   { id: 'timeline', label: '04 // TRAJECTORY' },
   { id: 'terminal', label: '05 // SHELL' },
   { id: 'contact', label: '06 // UPLINK' },
@@ -534,20 +534,20 @@ export function App() {
           </ScrollReveal>
         </section>
 
-        {/* NEURAL CAPABILITY MATRIX */}
+        {/* GITHUB TECH STACK TELEMETRY */}
         <section id="stack" className="section-block velocity-react">
           <ScrollReveal>
             <div className="section-header-single">
-              <ScrambleText text="03 // NEURAL CAPABILITY MATRIX" className="section-kicker" />
-              <h2 className="section-title">Full-Spectrum Engineering Stack</h2>
+              <ScrambleText text="03 // GITHUB TECH STACK" className="section-kicker" />
+              <h2 className="section-title">Tech Stack &amp; Repository Footprint</h2>
               <p className="section-desc">
-                Every listed technology is backed by shipped code across the flagship repositories above. Select any
-                linked project pill to jump straight into its architecture dossier.
+                Synced directly from my repositories on GitHub (@{DEVELOPER_PROFILE.githubHandle})—spanning language
+                byte ratios, core frameworks, spatial databases, mobile AI kits, and test/deployment tooling.
               </p>
             </div>
           </ScrollReveal>
           <ScrollReveal delayMs={80}>
-            <NeuralStackMatrix
+            <TechStackSection
               onSelectProject={(proj) => {
                 setSelectedProject(proj);
               }}

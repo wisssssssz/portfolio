@@ -267,7 +267,7 @@ export function CommandPalette({
     {
       id: 'sec-stack',
       group: 'NAVIGATION',
-      label: 'Jump to Neural Capability Matrix',
+      label: 'Jump to GitHub Tech Stack & Languages',
       hint: '#stack',
       run: () => onJumpSection('stack'),
     },

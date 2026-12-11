@@ -48,6 +48,29 @@ export interface SkillDomain {
   levelLabel: string;
 }
 
+export type TechCategory =
+  | 'all'
+  | 'languages'
+  | 'backend-data'
+  | 'frontend-gis'
+  | 'mobile-ai'
+  | 'devops-qa';
+
+export interface GitHubLanguageStat {
+  name: string;
+  bytesLabel: string;
+  percent: number;
+  repos: string[];
+}
+
+export interface TechStackItem {
+  name: string;
+  category: Exclude<TechCategory, 'all'>;
+  layerTag: string;
+  usage: string;
+  repoBadges: { label: string; projectId?: string; url?: string }[];
+}
+
 export interface TimelineEntry {
   period: string;
   phase: string;
@@ -490,5 +513,230 @@ export const ENGINEERING_TIMELINE: TimelineEntry[] = [
     description:
       'Led core development on MangoPoint GIS pest forecasting (FastAPI, CA/Graph engines, Gemini AI, offline PWA + Docker companion), deployed Pili Beach promo testing, and contributed to binwiederhier/ntfy & oppia/oppia.',
     artifacts: ['FastAPI + PostGIS', 'Go + Playwright', 'Offline PWA'],
+  },
+];
+
+// Computed directly from github.com/wisssssssz public & collaborated flagship repositories
+export const GITHUB_LANGUAGE_METRICS: GitHubLanguageStat[] = [
+  {
+    name: 'Python',
+    bytesLabel: '2.64 MB',
+    percent: 36.1,
+    repos: ['mango-point', 'MangoPoint'],
+  },
+  {
+    name: 'PHP',
+    bytesLabel: '1.56 MB',
+    percent: 21.4,
+    repos: ['AGAPE-IIS', 'AIIS', 'PiliBeachManagementSystem'],
+  },
+  {
+    name: 'JavaScript',
+    bytesLabel: '1.13 MB',
+    percent: 15.5,
+    repos: ['mango-point', 'pilibeach', 'ntfy (OSS)'],
+  },
+  {
+    name: 'Kotlin',
+    bytesLabel: '863 KB',
+    percent: 11.8,
+    repos: ['ZejiosCafeSE', 'Activity-Submissions'],
+  },
+  {
+    name: 'CSS & HTML',
+    bytesLabel: '464 KB',
+    percent: 6.3,
+    repos: ['mango-point', 'abaiis', 'agape-showcase', 'pilibeach'],
+  },
+  {
+    name: 'TypeScript',
+    bytesLabel: '246 KB',
+    percent: 3.4,
+    repos: ['abaiis', 'ZejiosCafeSE'],
+  },
+  {
+    name: 'PL/pgSQL',
+    bytesLabel: '244 KB',
+    percent: 3.3,
+    repos: ['mango-point', 'AGAPE-IIS', 'abaiis', 'ZejiosCafeSE'],
+  },
+  {
+    name: 'Dart (Flutter)',
+    bytesLabel: '77 KB',
+    percent: 1.1,
+    repos: ['gamotsek-main'],
+  },
+  {
+    name: 'PowerShell / Docker / Go',
+    bytesLabel: '73 KB + OSS',
+    percent: 1.1,
+    repos: ['mango-point', 'abaiis', 'ntfy (Go PRs)'],
+  },
+];
+
+export const TECH_STACK_CATEGORIES: { id: TechCategory; label: string }[] = [
+  { id: 'all', label: 'ALL STACK' },
+  { id: 'languages', label: 'LANGUAGES' },
+  { id: 'backend-data', label: 'BACKEND & DATA' },
+  { id: 'frontend-gis', label: 'FRONTEND & GIS' },
+  { id: 'mobile-ai', label: 'MOBILE & AI' },
+  { id: 'devops-qa', label: 'DEVOPS & SECURITY' },
+];
+
+export const TECH_STACK_ITEMS: TechStackItem[] = [
+  {
+    name: 'Python 3',
+    category: 'languages',
+    layerTag: '36.1% CODEBASE',
+    usage: 'Core scientific simulation engine, FastAPI services, weather ingestion, and historical validation pipelines.',
+    repoBadges: [{ label: 'mango-point', projectId: 'mangopoint' }],
+  },
+  {
+    name: 'TypeScript & JavaScript',
+    category: 'languages',
+    layerTag: '18.9% COMBINED',
+    usage: 'Type-safe Next.js 15 app router portals, Supabase Edge Functions, React SPAs, and Node-tested promo engines.',
+    repoBadges: [
+      { label: 'abaiis', projectId: 'agape-ecosystem' },
+      { label: 'mango-point', projectId: 'mangopoint' },
+      { label: 'pilibeach', projectId: 'pili-beach' },
+    ],
+  },
+  {
+    name: 'Kotlin & Dart',
+    category: 'languages',
+    layerTag: 'MOBILE NATIVE & CROSS',
+    usage: 'Android tablet MVVM point-of-sale workflows in Kotlin and Flutter/Dart mobile health OCR tools.',
+    repoBadges: [
+      { label: 'ZejiosCafeSE', projectId: 'zejios-cafe-pos' },
+      { label: 'gamotsek-main', projectId: 'gamotsek' },
+    ],
+  },
+  {
+    name: 'Go & PHP',
+    category: 'languages',
+    layerTag: 'SERVER & OSS',
+    usage: 'Go HTTP web share-target server contributions in ntfy, plus full PHP institutional systems prior to TS rewrite.',
+    repoBadges: [
+      { label: 'ntfy (Go)', projectId: 'open-source' },
+      { label: 'AGAPE-IIS (PHP)', projectId: 'agape-ecosystem' },
+    ],
+  },
+  {
+    name: 'FastAPI & Uvicorn',
+    category: 'backend-data',
+    layerTag: 'ASYNC PYTHON API',
+    usage: 'High-throughput simulation API with Pydantic v2 schemas, SQLAlchemy Async, asyncpg, and GeoAlchemy2.',
+    repoBadges: [{ label: 'mango-point', projectId: 'mangopoint' }],
+  },
+  {
+    name: 'PostgreSQL, PostGIS & PL/pgSQL',
+    category: 'backend-data',
+    layerTag: 'SPATIAL & RPC DB',
+    usage: 'Geospatial orchard schemas, atomic POS order/stock RPCs (process_checkout_order), and outbox cloud sync.',
+    repoBadges: [
+      { label: 'mango-point', projectId: 'mangopoint' },
+      { label: 'ZejiosCafeSE', projectId: 'zejios-cafe-pos' },
+      { label: 'abaiis', projectId: 'agape-ecosystem' },
+    ],
+  },
+  {
+    name: 'Supabase (Postgres, Storage, Edge)',
+    category: 'backend-data',
+    layerTag: 'CLOUD BaaS + RPC',
+    usage: 'Document storage buckets, Postgrest JWT retry wrappers, PayMongo QR Ph Edge Functions, and cloud backup targets.',
+    repoBadges: [
+      { label: 'abaiis', projectId: 'agape-ecosystem' },
+      { label: 'ZejiosCafeSE', projectId: 'zejios-cafe-pos' },
+      { label: 'mango-point', projectId: 'mangopoint' },
+    ],
+  },
+  {
+    name: 'GeoPandas, Rasterio & Shapely',
+    category: 'backend-data',
+    layerTag: 'GIS COMPUTE',
+    usage: 'Orchard raster conversion, spatial polygon management (Weed Habitat), NumPy/Pandas cellular automata simulation.',
+    repoBadges: [{ label: 'mango-point', projectId: 'mangopoint' }],
+  },
+  {
+    name: 'Next.js 15 & React 18 / 19',
+    category: 'frontend-gis',
+    layerTag: 'APP ROUTER & SPA',
+    usage: 'Multi-role academic portals in Next.js 15, Vite React GIS dashboards, and ntfy React ActionBar search UI.',
+    repoBadges: [
+      { label: 'abaiis', projectId: 'agape-ecosystem' },
+      { label: 'mango-point', projectId: 'mangopoint' },
+      { label: 'ntfy (OSS)', projectId: 'open-source' },
+    ],
+  },
+  {
+    name: 'MapLibre GL, Plotly.js & Joyride',
+    category: 'frontend-gis',
+    layerTag: 'SPATIAL VISUALIZATION',
+    usage: 'Interactive orchard risk maps, hourly playback charts, PDF report rendering, and guided user walkthroughs.',
+    repoBadges: [{ label: 'mango-point', projectId: 'mangopoint' }],
+  },
+  {
+    name: 'Offline PWAs & IndexedDB',
+    category: 'frontend-gis',
+    layerTag: 'LOCAL-FIRST CACHE',
+    usage: 'Service Worker asset caching paired with background IndexedDB history downloads for offline orchard operation.',
+    repoBadges: [{ label: 'mango-point', projectId: 'mangopoint' }],
+  },
+  {
+    name: 'Android SDK, MVVM & PayMongo QR Ph',
+    category: 'mobile-ai',
+    layerTag: 'TABLET POS + FINTECH',
+    usage: 'Kotlin ViewModel/LiveData architecture, MPAndroidChart analytics, Coil media, and QR Ph payment flows.',
+    repoBadges: [{ label: 'ZejiosCafeSE', projectId: 'zejios-cafe-pos' }],
+  },
+  {
+    name: 'Google ML Kit, Flutter TTS & SQLite',
+    category: 'mobile-ai',
+    layerTag: 'ON-DEVICE AI + VOICE',
+    usage: 'Live camera OCR text recognition, translation, sqflite local catalogs, and English/Tagalog speech readouts.',
+    repoBadges: [{ label: 'gamotsek-main', projectId: 'gamotsek' }],
+  },
+  {
+    name: 'Gemini AI API & Biometric Face API',
+    category: 'mobile-ai',
+    layerTag: 'APPLIED INTELLIGENCE',
+    usage: 'Server-side Gemini action-plan explanations with rule fallback, plus facial-descriptor attendance endpoints.',
+    repoBadges: [
+      { label: 'mango-point', projectId: 'mangopoint' },
+      { label: 'abaiis', projectId: 'agape-ecosystem' },
+    ],
+  },
+  {
+    name: 'Docker Compose, Vercel & Tunnels',
+    category: 'devops-qa',
+    layerTag: 'INFRA & DEPLOYMENT',
+    usage: 'Containerized PostGIS/Postgres fallbacks, Tailscale Funnel + Cloudflared automated routing, and Vercel prod builds.',
+    repoBadges: [
+      { label: 'mango-point', projectId: 'mangopoint' },
+      { label: 'abaiis', projectId: 'agape-ecosystem' },
+      { label: 'pilibeach', projectId: 'pili-beach' },
+    ],
+  },
+  {
+    name: 'JWT (jose / PyJWT), 2FA & Session Lock',
+    category: 'devops-qa',
+    layerTag: 'SECURITY',
+    usage: 'Signed HTTP-only cookies, bcryptjs hashing, 6-digit email verification login, 15m idle timeouts, and CORS guards.',
+    repoBadges: [
+      { label: 'mango-point', projectId: 'mangopoint' },
+      { label: 'abaiis', projectId: 'agape-ecosystem' },
+    ],
+  },
+  {
+    name: 'Playwright, Pytest, JUnit 5 & Node Test',
+    category: 'devops-qa',
+    layerTag: 'TEST AUTOMATION',
+    usage: 'Cross-stack verification covering PWA offline E2E, Go server tests, Robolectric/MockK units, and PHT boundary specs.',
+    repoBadges: [
+      { label: 'mango-point', projectId: 'mangopoint' },
+      { label: 'ntfy (OSS)', projectId: 'open-source' },
+      { label: 'pilibeach', projectId: 'pili-beach' },
+    ],
   },
 ];
