@@ -130,11 +130,14 @@ export function CommandTerminal({
         });
       }
     } else if (base === 'polarity' || base === 'theme') {
-      if (arg === 'noir' || arg === 'invert') {
-        onChangePolarity(arg);
-        out.push({ type: 'accent', text: `Monochrome polarity shifted to ${arg.toUpperCase()}.` });
+      if (arg === 'noir' || arg === 'dark') {
+        onChangePolarity('noir');
+        out.push({ type: 'accent', text: 'Theme switched to DARK (Noir + Black Suit portrait).' });
+      } else if (arg === 'invert' || arg === 'light') {
+        onChangePolarity('invert');
+        out.push({ type: 'accent', text: 'Theme switched to LIGHT (Invert + White Suit portrait).' });
       } else {
-        out.push({ type: 'output', text: 'Usage: polarity <noir | invert>' });
+        out.push({ type: 'output', text: 'Usage: polarity <dark | light>' });
       }
     } else if (base === 'sfx') {
       const state = onToggleSfx();

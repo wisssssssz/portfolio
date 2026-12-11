@@ -28,6 +28,7 @@ import { CommandPalette, CommandTerminal } from './components/CommandTerminal';
 import { NeuralStackMatrix } from './components/NeuralStackMatrix';
 import { ProfileSection } from './components/ProfileSection';
 import { ContactUplink } from './components/ContactUplink';
+import { ThemePortrait } from './components/ThemePortrait';
 import { KineticRibbon } from './components/KineticRibbon';
 import { ScrambleText } from './components/ScrambleText';
 import { ScrollReveal, ScrollTimeline } from './components/ScrollChoreography';
@@ -213,11 +214,11 @@ export function App() {
               type="button"
               className={`hud-icon-btn ${polarity === 'invert' ? 'is-on' : ''}`}
               onClick={togglePolarity}
-              title="Invert Black & White polarity"
-              aria-label="Toggle Black and White polarity"
+              title="Switch between Dark and Light theme"
+              aria-label="Toggle Dark and Light theme"
             >
               <Contrast size={15} />
-              <span className="hide-sm">{polarity === 'noir' ? 'NOIR' : 'INVERT'}</span>
+              <span className="hide-sm">{polarity === 'noir' ? 'DARK' : 'LIGHT'}</span>
             </button>
 
             <button
@@ -331,9 +332,9 @@ export function App() {
 
               <div className="identity-top">
                 <div className="avatar-orbit">
-                  <img
-                    src={DEVELOPER_PROFILE.avatarUrl}
-                    alt={`${DEVELOPER_PROFILE.displayName} GitHub Avatar`}
+                  <ThemePortrait
+                    polarity={polarity}
+                    alt={`${DEVELOPER_PROFILE.displayName} portrait`}
                     className="avatar-img"
                   />
                   <span className="orbit-ring" />
@@ -385,6 +386,7 @@ export function App() {
           </ScrollReveal>
           <ScrollReveal delayMs={70}>
             <ProfileSection
+              polarity={polarity}
               onExploreProjects={() => jumpToSection('projects')}
               onJumpContact={() => jumpToSection('contact')}
             />

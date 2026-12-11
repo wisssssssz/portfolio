@@ -67,7 +67,9 @@ export const DEVELOPER_PROFILE = {
   headline: 'Full-Stack Development | Backend Systems | Exploring DevOps & Cybersecurity',
   tagline:
     'Building fault-tolerant backend systems, scientific GIS simulations, cross-platform mobile AI tools, and production web platforms.',
-  avatarUrl: 'https://avatars.githubusercontent.com/u/180131023?v=4',
+  avatarUrl: '/images/profile-noir.jpg',
+  avatarNoirUrl: '/images/profile-noir.jpg',
+  avatarLightUrl: '/images/profile-light.jpg',
   githubUrl: 'https://github.com/wisssssssz',
   stats: [
     { label: 'Flagship Systems', value: '06', hint: 'Curated from 16 repos' },

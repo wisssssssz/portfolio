@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import { ArrowRight, CheckCircle2, Compass, Cpu, GitBranch, MapPin, ShieldCheck, User } from 'lucide-react';
-import { DEVELOPER_PROFILE, PROFILE_INTRODUCTION } from '../data/portfolioData';
+import { DEVELOPER_PROFILE, PROFILE_INTRODUCTION, type PolarityTheme } from '../data/portfolioData';
 import { soundFx } from '../utils/soundFx';
+import { ThemePortrait } from './ThemePortrait';
 
 interface ProfileSectionProps {
+  polarity: PolarityTheme;
   onExploreProjects: () => void;
   onJumpContact: () => void;
 }
 
-export function ProfileSection({ onExploreProjects, onJumpContact }: ProfileSectionProps) {
+export function ProfileSection({ polarity, onExploreProjects, onJumpContact }: ProfileSectionProps) {
   const [activeLensId, setActiveLensId] = useState<'builder' | 'systems' | 'field'>('builder');
   const currentLens =
     PROFILE_INTRODUCTION.lenses.find((l) => l.id === activeLensId) ?? PROFILE_INTRODUCTION.lenses[0];
@@ -24,8 +26,8 @@ export function ProfileSection({ onExploreProjects, onJumpContact }: ProfileSect
 
         <div className="profile-portrait-row">
           <div className="profile-avatar-frame">
-            <img
-              src={DEVELOPER_PROFILE.avatarUrl}
+            <ThemePortrait
+              polarity={polarity}
               alt={`${DEVELOPER_PROFILE.displayName} profile portrait`}
               className="profile-avatar-lg"
             />
