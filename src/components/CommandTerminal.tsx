@@ -258,18 +258,18 @@ export function CommandPalette({
       run: () => onJumpSection('profile'),
     },
     {
-      id: 'sec-projects',
-      group: 'NAVIGATION',
-      label: 'Jump to Flagship Systems Grid',
-      hint: '#projects',
-      run: () => onJumpSection('projects'),
-    },
-    {
       id: 'sec-stack',
       group: 'NAVIGATION',
       label: 'Jump to GitHub Tech Stack & Languages',
       hint: '#stack',
       run: () => onJumpSection('stack'),
+    },
+    {
+      id: 'sec-projects',
+      group: 'NAVIGATION',
+      label: 'Jump to Flagship Systems Grid',
+      hint: '#projects',
+      run: () => onJumpSection('projects'),
     },
     {
       id: 'sec-timeline',

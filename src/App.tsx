@@ -38,8 +38,8 @@ import { soundFx } from './utils/soundFx';
 const SECTORS = [
   { id: 'top', label: '00 // COMMAND' },
   { id: 'profile', label: '01 // PROFILE' },
-  { id: 'projects', label: '02 // SYSTEMS' },
-  { id: 'stack', label: '03 // STACK' },
+  { id: 'stack', label: '02 // STACK' },
+  { id: 'projects', label: '03 // SYSTEMS' },
   { id: 'timeline', label: '04 // TRAJECTORY' },
   { id: 'terminal', label: '05 // SHELL' },
   { id: 'contact', label: '06 // UPLINK' },
@@ -340,10 +340,6 @@ export function App() {
                   <span className="orbit-ring" />
                 </div>
                 <div className="identity-meta">
-                  <div className="identity-badge-row">
-                    <span className="live-dot" />
-                    <span>MONOLITH NODE // ONLINE</span>
-                  </div>
                   <h2>{DEVELOPER_PROFILE.displayName}</h2>
                   <p>
                     @{DEVELOPER_PROFILE.githubHandle} · alias <code>{DEVELOPER_PROFILE.githubDisplayAlias}</code>
@@ -393,12 +389,33 @@ export function App() {
           </ScrollReveal>
         </section>
 
+        {/* GITHUB TECH STACK TELEMETRY */}
+        <section id="stack" className="section-block velocity-react">
+          <ScrollReveal>
+            <div className="section-header-single">
+              <ScrambleText text="02 // GITHUB TECH STACK" className="section-kicker" />
+              <h2 className="section-title">Tech Stack &amp; Repository Footprint</h2>
+              <p className="section-desc">
+                Synced directly from my repositories on GitHub (@{DEVELOPER_PROFILE.githubHandle})—spanning language
+                byte ratios, core frameworks, spatial databases, mobile AI kits, and test/deployment tooling.
+              </p>
+            </div>
+          </ScrollReveal>
+          <ScrollReveal delayMs={80}>
+            <TechStackSection
+              onSelectProject={(proj) => {
+                setSelectedProject(proj);
+              }}
+            />
+          </ScrollReveal>
+        </section>
+
         {/* FLAGSHIP SYSTEMS GRID */}
         <section id="projects" className="section-block velocity-react">
           <ScrollReveal>
             <div className="section-header-flex">
               <div>
-                <ScrambleText text="02 // CURATED FLAGSHIP SYSTEMS" className="section-kicker" />
+                <ScrambleText text="03 // CURATED FLAGSHIP SYSTEMS" className="section-kicker" />
                 <h2 className="section-title">Selected High-Impact Engineering</h2>
                 <p className="section-desc">
                   Strictly filtered from 16 GitHub repositories for production readiness, architectural depth, and
@@ -531,27 +548,6 @@ export function App() {
               <code>aba</code>) while unifying <code>AGAPE-IIS</code>, <code>abaiis</code>, and{' '}
               <code>agape-showcase</code> into a single multi-generation case study.
             </p>
-          </ScrollReveal>
-        </section>
-
-        {/* GITHUB TECH STACK TELEMETRY */}
-        <section id="stack" className="section-block velocity-react">
-          <ScrollReveal>
-            <div className="section-header-single">
-              <ScrambleText text="03 // GITHUB TECH STACK" className="section-kicker" />
-              <h2 className="section-title">Tech Stack &amp; Repository Footprint</h2>
-              <p className="section-desc">
-                Synced directly from my repositories on GitHub (@{DEVELOPER_PROFILE.githubHandle})—spanning language
-                byte ratios, core frameworks, spatial databases, mobile AI kits, and test/deployment tooling.
-              </p>
-            </div>
-          </ScrollReveal>
-          <ScrollReveal delayMs={80}>
-            <TechStackSection
-              onSelectProject={(proj) => {
-                setSelectedProject(proj);
-              }}
-            />
           </ScrollReveal>
         </section>
 
