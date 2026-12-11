@@ -1,50 +1,122 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Code2, Cpu, GitBranch, Layers } from 'lucide-react';
-import {
-  DEVELOPER_PROFILE,
-  FLAGSHIP_PROJECTS,
-  GITHUB_LANGUAGE_METRICS,
-  SKILL_DOMAINS,
-  TECH_STACK_CATEGORIES,
-  TECH_STACK_ITEMS,
-  type ProjectItem,
-  type TechCategory,
-} from '../data/portfolioData';
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { FLAGSHIP_PROJECTS, type ProjectItem } from '../data/portfolioData';
+import { subscribeScroll } from '../utils/scrollEngine';
 import { soundFx } from '../utils/soundFx';
+import { TechAppIcon, type TechIconKey } from './TechIcons';
+
+type IconFilter = 'all' | 'lang' | 'web' | 'mobile' | 'infra';
+
+interface TechIconEntry {
+  id: TechIconKey;
+  label: string;
+  filter: Exclude<IconFilter, 'all'>;
+  projectId: string;
+  repoHint: string;
+}
+
+const TECH_ICONS: TechIconEntry[] = [
+  { id: 'python', label: 'Python', filter: 'lang', projectId: 'mangopoint', repoHint: 'mango-point' },
+  { id: 'fastapi', label: 'FastAPI', filter: 'web', projectId: 'mangopoint', repoHint: 'mango-point' },
+  { id: 'typescript', label: 'TypeScript', filter: 'lang', projectId: 'agape-ecosystem', repoHint: 'abaiis' },
+  { id: 'javascript', label: 'JavaScript', filter: 'lang', projectId: 'pili-beach', repoHint: 'pilibeach' },
+  { id: 'react', label: 'React', filter: 'web', projectId: 'mangopoint', repoHint: 'mango-point · ntfy' },
+  { id: 'nextjs', label: 'Next.js', filter: 'web', projectId: 'agape-ecosystem', repoHint: 'abaiis' },
+  { id: 'vite', label: 'Vite', filter: 'web', projectId: 'mangopoint', repoHint: 'mango-point' },
+  { id: 'kotlin', label: 'Kotlin', filter: 'mobile', projectId: 'zejios-cafe-pos', repoHint: 'ZejiosCafeSE' },
+  { id: 'android', label: 'Android', filter: 'mobile', projectId: 'zejios-cafe-pos', repoHint: 'ZejiosCafeSE' },
+  { id: 'flutter', label: 'Flutter', filter: 'mobile', projectId: 'gamotsek', repoHint: 'gamotsek-main' },
+  { id: 'dart', label: 'Dart', filter: 'lang', projectId: 'gamotsek', repoHint: 'gamotsek-main' },
+  { id: 'go', label: 'Go', filter: 'lang', projectId: 'open-source', repoHint: 'ntfy (OSS)' },
+  { id: 'php', label: 'PHP', filter: 'lang', projectId: 'agape-ecosystem', repoHint: 'AGAPE-IIS' },
+  { id: 'postgresql', label: 'PostgreSQL', filter: 'infra', projectId: 'mangopoint', repoHint: 'mango-point · abaiis' },
+  { id: 'supabase', label: 'Supabase', filter: 'infra', projectId: 'agape-ecosystem', repoHint: 'abaiis · ZejiosCafeSE' },
+  { id: 'docker', label: 'Docker', filter: 'infra', projectId: 'mangopoint', repoHint: 'mango-point · AGAPE-IIS' },
+  { id: 'playwright', label: 'Playwright', filter: 'infra', projectId: 'open-source', repoHint: 'ntfy · mango-point' },
+  { id: 'vercel', label: 'Vercel', filter: 'infra', projectId: 'pili-beach', repoHint: 'pilibeach · mango-point' },
+  { id: 'tailscale', label: 'Tailscale', filter: 'infra', projectId: 'mangopoint', repoHint: 'mango-point' },
+  { id: 'gemini', label: 'Gemini AI', filter: 'mobile', projectId: 'mangopoint', repoHint: 'mango-point' },
+  { id: 'mlkit', label: 'ML Kit OCR', filter: 'mobile', projectId: 'gamotsek', repoHint: 'gamotsek-main' },
+  { id: 'maplibre', label: 'MapLibre GL', filter: 'web', projectId: 'mangopoint', repoHint: 'mango-point' },
+  { id: 'htmlcss', label: 'HTML5 / CSS3', filter: 'web', projectId: 'pili-beach', repoHint: 'pilibeach · agape-showcase' },
+  { id: 'git', label: 'Git', filter: 'infra', projectId: 'open-source', repoHint: 'github.com/wisssssssz' },
+];
+
+const FILTERS: { id: IconFilter; label: string }[] = [
+  { id: 'all', label: 'ALL ICONS' },
+  { id: 'lang', label: 'LANGUAGES' },
+  { id: 'web', label: 'WEB & API' },
+  { id: 'mobile', label: 'MOBILE & AI' },
+  { id: 'infra', label: 'DATA & OPS' },
+];
 
 interface TechStackSectionProps {
   onSelectProject: (project: ProjectItem) => void;
 }
 
 export function TechStackSection({ onSelectProject }: TechStackSectionProps) {
-  const [activeCategory, setActiveCategory] = useState<TechCategory>('all');
-  const [hoveredLang, setHoveredLang] = useState<string | null>(null);
-  const [barVisible, setBarVisible] = useState(false);
-  const barRef = useRef<HTMLDivElement | null>(null);
+  const [filter, setFilter] = useState<IconFilter>('all');
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [hoveredId, setHoveredId] = useState<TechIconKey | null>(null);
+  const gridRef = useRef<HTMLDivElement | null>(null);
 
+  const visibleIcons = useMemo(() => {
+    if (filter === 'all') return TECH_ICONS;
+    return TECH_ICONS.filter((i) => i.filter === filter);
+  }, [filter]);
+
+  // Gentle auto-orbit spotlight when not hovered
   useEffect(() => {
-    const el = barRef.current;
+    if (hoveredId !== null || visibleIcons.length === 0) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    const timer = window.setInterval(() => {
+      setActiveIdx((prev) => (prev + 1) % visibleIcons.length);
+    }, 1700);
+    return () => window.clearInterval(timer);
+  }, [hoveredId, visibleIcons.length]);
+
+  // Reset active index safely on filter change
+  useEffect(() => {
+    setActiveIdx(0);
+  }, [filter]);
+
+  // Subtle scroll-driven kinetic wave on the icon dock
+  useEffect(() => {
+    const el = gridRef.current;
     if (!el) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setBarVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) return;
+
+    return subscribeScroll((snap) => {
+      const rect = el.getBoundingClientRect();
+      const centerDist = (rect.top + rect.height * 0.5 - window.innerHeight * 0.5) / window.innerHeight;
+      el.style.setProperty('--stack-shift', `${(centerDist * -16).toFixed(2)}px`);
+      el.style.setProperty('--stack-vel', `${Math.max(-10, Math.min(10, snap.velocity * 0.45)).toFixed(2)}px`);
+    });
   }, []);
 
-  const filteredItems = useMemo(() => {
-    if (activeCategory === 'all') return TECH_STACK_ITEMS;
-    return TECH_STACK_ITEMS.filter((item) => item.category === activeCategory);
-  }, [activeCategory]);
+  const currentIcon =
+    (hoveredId ? visibleIcons.find((i) => i.id === hoveredId) : visibleIcons[activeIdx % visibleIcons.length]) ??
+    visibleIcons[0];
 
-  const openProjectById = (projectId?: string) => {
-    if (!projectId) return;
+  const handleTileMove = (e: MouseEvent<HTMLButtonElement>) => {
+    const el = e.currentTarget;
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    el.style.setProperty('--rx', `${(-py * 14).toFixed(2)}deg`);
+    el.style.setProperty('--ry', `${(px * 14).toFixed(2)}deg`);
+  };
+
+  const handleTileLeave = (e: MouseEvent<HTMLButtonElement>) => {
+    e.currentTarget.style.setProperty('--rx', '0deg');
+    e.currentTarget.style.setProperty('--ry', '0deg');
+    setHoveredId(null);
+  };
+
+  const openLinkedProject = (projectId: string) => {
     const target = FLAGSHIP_PROJECTS.find((p) => p.id === projectId);
     if (target) {
       soundFx.openModal();
@@ -53,132 +125,69 @@ export function TechStackSection({ onSelectProject }: TechStackSectionProps) {
   };
 
   return (
-    <div className="techstack-wrapper">
-      {/* 1. GitHub Language Telemetry Distribution */}
-      <div ref={barRef} className="gh-telemetry-card">
-        <div className="gh-telemetry-head">
-          <div>
-            <span className="gh-telemetry-kicker">
-              <GitBranch size={13} /> SOURCE TELEMETRY // GITHUB.COM/{DEVELOPER_PROFILE.githubHandle.toUpperCase()}
-            </span>
-            <h3>Verified Repository Language Footprint</h3>
-          </div>
-          <a
-            href={DEVELOPER_PROFILE.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="btn-ghost-sm"
-          >
-            Inspect Raw Repos <ArrowUpRight size={13} />
-          </a>
-        </div>
-
-        {/* Animated Monochrome Segment Bar */}
-        <div className="gh-lang-bar" role="img" aria-label="GitHub repository language distribution">
-          {GITHUB_LANGUAGE_METRICS.map((lang, idx) => {
-            const isHighlighted = hoveredLang === lang.name;
-            const shade = Math.max(0.22, 1 - idx * 0.095);
-            return (
-              <div
-                key={lang.name}
-                className={`gh-lang-segment ${isHighlighted ? 'is-active' : ''}`}
-                style={{
-                  width: barVisible ? `${lang.percent}%` : '0%',
-                  opacity: hoveredLang && !isHighlighted ? 0.35 : shade,
-                  transitionDelay: `${idx * 45}ms`,
-                }}
-                onMouseEnter={() => setHoveredLang(lang.name)}
-                onMouseLeave={() => setHoveredLang(null)}
-                title={`${lang.name}: ${lang.percent}% (${lang.bytesLabel})`}
-              />
-            );
-          })}
-        </div>
-
-        <div className="gh-lang-legend">
-          {GITHUB_LANGUAGE_METRICS.map((lang, idx) => {
-            const isHighlighted = hoveredLang === lang.name;
-            const shade = Math.max(0.22, 1 - idx * 0.095);
-            return (
-              <div
-                key={lang.name}
-                className={`gh-lang-pill ${isHighlighted ? 'is-active' : ''}`}
-                onMouseEnter={() => setHoveredLang(lang.name)}
-                onMouseLeave={() => setHoveredLang(null)}
-              >
-                <span className="lang-dot" style={{ opacity: shade }} />
-                <span className="lang-name">{lang.name}</span>
-                <span className="lang-pct">{lang.percent}%</span>
-                <span className="lang-bytes">({lang.bytesLabel})</span>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* 2. Filterable Stack Inventory Grid */}
-      <div className="techstack-toolbar">
-        <span className="toolbar-label">
-          <Code2 size={14} /> STACK MODULES ({filteredItems.length})
-        </span>
-        <div className="filter-pills" role="tablist" aria-label="Filter tech stack by layer">
-          {TECH_STACK_CATEGORIES.map((cat) => (
+    <div className="icon-stack-shell">
+      <div className="icon-stack-topbar">
+        <div className="filter-pills" role="tablist" aria-label="Filter tech stack icons">
+          {FILTERS.map((f) => (
             <button
-              key={cat.id}
+              key={f.id}
               type="button"
               role="tab"
-              aria-selected={activeCategory === cat.id}
-              className={`filter-pill ${activeCategory === cat.id ? 'active' : ''}`}
+              aria-selected={filter === f.id}
+              className={`filter-pill ${filter === f.id ? 'active' : ''}`}
               onClick={() => {
                 soundFx.click();
-                setActiveCategory(cat.id);
+                setFilter(f.id);
               }}
             >
-              {cat.label}
+              {f.label}
             </button>
           ))}
         </div>
+
+        {currentIcon && (
+          <button
+            type="button"
+            className="icon-live-readout"
+            onClick={() => openLinkedProject(currentIcon.projectId)}
+            title={`Inspect ${currentIcon.repoHint}`}
+          >
+            <span className="readout-pulse" />
+            <strong>{currentIcon.label}</strong>
+            <span className="readout-sep">//</span>
+            <span>{currentIcon.repoHint}</span>
+            <ArrowUpRight size={13} />
+          </button>
+        )}
       </div>
 
-      <div className="techstack-grid">
-        {filteredItems.map((item) => (
-          <div key={item.name} className="tech-item-card">
-            <div className="tech-item-top">
-              <span className="tech-item-tag">{item.layerTag}</span>
-              <Layers size={13} className="tech-item-icon" />
-            </div>
-            <h4>{item.name}</h4>
-            <p>{item.usage}</p>
-            <div className="tech-item-repos">
-              {item.repoBadges.map((badge) => (
-                <button
-                  key={`${item.name}-${badge.label}`}
-                  type="button"
-                  className="domain-project-pill"
-                  onClick={() => openProjectById(badge.projectId)}
-                >
-                  {badge.label} <ArrowUpRight size={11} />
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* 3. Domain Capability Strip */}
-      <div className="domain-strip-grid">
-        {SKILL_DOMAINS.map((domain) => (
-          <div key={domain.id} className="domain-strip-card">
-            <div className="domain-head">
-              <span className="domain-code">
-                <Cpu size={12} /> {domain.code}
-              </span>
-              <span className="domain-level">{domain.levelLabel}</span>
-            </div>
-            <h4>{domain.name}</h4>
-            <p>{domain.summary}</p>
-          </div>
-        ))}
+      <div ref={gridRef} className="icon-dock-grid">
+        {visibleIcons.map((item, idx) => {
+          const isLit = hoveredId ? hoveredId === item.id : idx === activeIdx % visibleIcons.length;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              className={`app-icon-tile ${isLit ? 'is-lit' : ''} ${idx % 2 === 0 ? 'row-even' : 'row-odd'}`}
+              style={{ animationDelay: `${idx * 35}ms` }}
+              onMouseEnter={() => {
+                setHoveredId(item.id);
+                setActiveIdx(idx);
+              }}
+              onMouseMove={handleTileMove}
+              onMouseLeave={handleTileLeave}
+              onFocus={() => setHoveredId(item.id)}
+              onBlur={() => setHoveredId(null)}
+              onClick={() => openLinkedProject(item.projectId)}
+              aria-label={`${item.label} — used in ${item.repoHint}`}
+              title={`${item.label} (${item.repoHint})`}
+            >
+              <span className="tile-corner tl" aria-hidden="true" />
+              <span className="tile-corner br" aria-hidden="true" />
+              <TechAppIcon icon={item.id} className="app-icon-svg" />
+            </button>
+          );
+        })}
       </div>
     </div>
   );

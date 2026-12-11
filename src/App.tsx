@@ -389,19 +389,19 @@ export function App() {
           </ScrollReveal>
         </section>
 
-        {/* GITHUB TECH STACK TELEMETRY */}
+        {/* GITHUB TECH STACK APP ICONS */}
         <section id="stack" className="section-block velocity-react">
           <ScrollReveal>
             <div className="section-header-single">
-              <ScrambleText text="02 // GITHUB TECH STACK" className="section-kicker" />
-              <h2 className="section-title">Tech Stack &amp; Repository Footprint</h2>
+              <ScrambleText text="02 // TECH STACK" className="section-kicker" />
+              <h2 className="section-title">Tech Stack</h2>
               <p className="section-desc">
-                Synced directly from my repositories on GitHub (@{DEVELOPER_PROFILE.githubHandle})—spanning language
-                byte ratios, core frameworks, spatial databases, mobile AI kits, and test/deployment tooling.
+                Tools, languages, and runtimes powering my GitHub repositories—hover or tap any icon to inspect where
+                it ships.
               </p>
             </div>
           </ScrollReveal>
-          <ScrollReveal delayMs={80}>
+          <ScrollReveal delayMs={70}>
             <TechStackSection
               onSelectProject={(proj) => {
                 setSelectedProject(proj);
